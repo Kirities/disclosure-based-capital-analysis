@@ -10,7 +10,7 @@
 
 ## Source record
 
-The input document is *Investment Banking Assignment.pdf*, a 38-page report on AHIBB. The study develops its analytical material through an entity-consistent comparison, symmetric ratio attribution, sequential-path robustness, reverse-stress and capital-frontier calculations, ordinal sensitivity, and credit parameter sensitivity. Public disclosure inputs and illustrative assumptions retain separate evidence labels.
+The 38-page AHIBB case report supplies the illustrative risk scores and credit assumptions. The capital and RWA figures come from the Pillar 3 disclosures cited above.
 
 Source SHA-256:
 

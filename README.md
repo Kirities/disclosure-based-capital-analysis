@@ -2,11 +2,9 @@
 
 [中文](README.zh-CN.md)
 
-Capital-ratio decomposition and reverse stress testing of Affin Hwang Investment Bank (2024–2025).
+Affin Hwang Investment Bank Berhad (AHIBB) reported a consolidated common equity tier 1 (CET1) ratio of 37.573% at year-end 2025, up from 35.273% a year earlier. A decomposition of the two years’ Pillar 3 disclosures attributes about **95%** of the increase to a decline in risk-weighted assets (RWA).
 
-A research report on the relationship between regulatory capital strength, changes in risk composition, and the design of operational transformation. The study combines verified FY2024–FY2025 disclosures with a separately identified scenario framework for risk prioritization and credit sensitivity.
-
-**Central finding:** the improvement in the consolidated CET1 ratio is predominantly associated with a smaller RWA denominator. Credit RWA increased even as total RWA declined. Capital adequacy therefore supports a narrower conclusion than a claim of comprehensive risk reduction.
+Market and operational RWA fell by a combined RM394.3 million, more than offsetting a RM215.3 million increase in credit RWA. Credit risk consequently accounted for 64.5% of consolidated RWA in 2025, up from 53.7% in 2024.
 
 ![RWA composition](results/figures/rwa-composition.svg)
 
@@ -18,13 +16,11 @@ A research report on the relationship between regulatory capital strength, chang
 | Symmetric ratio decomposition | +0.108 percentage points from capital and +2.193 from RWA | Computed from disclosed amounts |
 | Consolidated risk composition | Total RWA −5.84%; credit RWA +13.10% | Computed from public disclosure |
 | Standalone comparison | CET1 improvement +0.872 percentage points; total RWA −1.96% | Computed from disclosed amounts |
-| Reverse stress at a 20% analytical reference | Consolidated loss capacity falls from RM506.6m to RM218.3m when RWA rises by 50% | Conditional scenario, not a forecast |
-| Joint loss–RWA boundary at a 30% analytical reference | After an assumed RM100m loss, consolidated RWA expansion is limited to 13.68% at that reference | Conditional scenario, not a bank limit |
-| Credit sensitivity | RM9.025m gross-basis expected loss; RM8.017m net-basis sensitivity | Illustrative source inputs, not a bank provision |
+| Reverse stress at a 20% analytical reference | Consolidated loss capacity falls from RM506.6m to RM218.3m when RWA rises by 50% | Stress scenario |
+| Joint loss–RWA boundary at a 30% analytical reference | After an assumed RM100m loss, consolidated RWA expansion is limited to 13.68% at that reference | Stress scenario |
+| Credit sensitivity | RM9.025m gross-basis expected loss; RM8.017m net-basis sensitivity | Illustrative exposure assumptions |
 
-The analysis connects evidence scope, financial identities, sensitivity analysis, and decision design through reproducible calculations. It is a single-institution analytical study; it does not estimate causal effects or bank-specific event probabilities.
-
-The denominator-led interpretation holds under both sequential attribution paths. The extended capital frontier shows how loss absorption and RWA expansion draw on the same capacity. See [the report](docs/en/report.md#41-the-joint-lossrwa-frontier) for the equation, signed shortfalls and assumptions.
+RWA accounts for most of the increase under either order of decomposition. At a 20% reference ratio, each additional RM100 million of RWA reduces loss capacity by RM20 million. See [the report](docs/en/report.md#41-the-joint-lossrwa-frontier) for the equation, signed shortfalls and assumptions.
 
 ## Read the study
 
@@ -50,8 +46,8 @@ python scripts/analyze.py --output local/reproduction
 
 Checks reconcile RWA components, compare calculated and published ratios, verify the ratio decomposition identity, and reconcile the proposed RM26.5m budget. Independent tests cover decomposition identities, reverse-stress boundaries, and classification thresholds. See [validation](docs/en/validation.md) for actual execution status.
 
-## Evidence and research status
+## Scenario assumptions and sources
 
-Public disclosure observations, arithmetic results, illustrative assumptions, and proposed actions are labeled separately throughout. The risk matrix and credit scenarios do not constitute measured internal bank data. The proposed budget is not approved expenditure, and transformation benefits have not been measured. Implementation benefits remain prospective.
+The risk matrix and credit calculations use illustrative inputs. The transformation proposal includes a RM26.5 million budget estimate. Its operating benefits remain unmeasured.
 
 The input record and source-document fingerprint are documented in [source provenance](docs/en/references.md#source-record). Public data are research-relevant derived tables; the original PDF and administrative attachments remain outside the repository.
