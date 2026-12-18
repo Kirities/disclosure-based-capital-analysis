@@ -182,10 +182,66 @@ def write_figures(out, disclosed, reverse, risks):
     (assets/'capital-frontier.svg').write_text('\n'.join(parts), encoding='utf-8', newline='\n')
 
 
+def component_paths(a, b):
+    """Average marginal ratio changes over every ordering of the four inputs."""
+    from itertools import permutations
+    factors = ("cet1", "credit_rwa", "market_rwa", "operational_rwa")
+    start, end = [{k: float(row[k + "_rm_thousand"]) for k in factors} for row in (a, b)]
+
+    def ratio(state):
+        rwa = sum(state[k] for k in factors[1:])
+        require(rwa > 0 and finite_nonnegative(*state.values()), "Invalid component state")
+        return 100 * state["cet1"] / rwa
+
+    paths = []
+    for order in permutations(factors):
+        state = start.copy()
+        changes = {}
+        for key in order:
+            old = ratio(state)
+            state[key] = end[key]
+            changes[key] = ratio(state) - old
+        require(abs(sum(changes.values()) - ratio(end) + ratio(start)) < 1e-10,
+                "Component path does not reconcile")
+        paths.append(dict(entity=a["entity"], order=" > ".join(order),
+                          **{k + "_pp": changes[k] for k in factors}))
+    summary = []
+    for key in factors:
+        values = [p[key + "_pp"] for p in paths]
+        summary.append(dict(entity=a["entity"], factor=key, mean_pp=sum(values)/len(values),
+                            min_pp=min(values), max_pp=max(values)))
+    return paths, summary
+
+
+def component_plot(output, rows):
+    svg = svg_start("Credit growth offset much of the market RWA effect",
+                    "Change in CET1 ratio, 2024 to 2025   /   Percentage points   /   Mean and range over 24 orders")
+    for i, entity in enumerate(sorted({r["entity"] for r in rows})):
+        y = 125 + 245*i
+        svg.append(f'<text x="45" y="{y}" class="label" font-weight="bold">{escape(entity)}</text>')
+        for tick in range(-3, 5):
+            x = 500 + tick*88
+            color = "#75869a" if tick == 0 else "#dbe2ea"
+            svg.append(f'<path d="M{x} {y+14}v164" stroke="{color}"/>')
+            svg.append(f'<text x="{x}" y="{y+199}" text-anchor="middle" class="small">{tick}</text>')
+        for j, row in enumerate(r for r in rows if r["entity"] == entity):
+            h = y + 33 + j*42
+            label = row["factor"].replace("_rwa", " RWA").capitalize().replace("rwa", "RWA").replace("Cet1", "CET1")
+            lo, mid, hi = (row[k] for k in ("min_pp", "mean_pp", "max_pp"))
+            color = "#006c72" if mid >= 0 else "#a13e47"
+            svg.extend([f'<text x="45" y="{h+5}" class="label">{label}</text>',
+                        f'<path d="M{500+88*lo} {h}H{500+88*hi}" stroke="{color}" stroke-width="4"/>',
+                        f'<circle cx="{500+88*mid}" cy="{h}" r="7" fill="{color}"/>',
+                        f'<text x="850" y="{h+5}" class="label">{mid:+.3f}    [{lo:+.3f}, {hi:+.3f}]</text>'])
+    svg.append('<text x="45" y="615" class="sub">The range measures sensitivity to ordering. Each path sums to the observed change.</text></svg>')
+    (output/'figures'/'component-effects.svg').write_text("\n".join(svg), encoding="utf8", newline="\n")
+
+
 def run(output):
     output.mkdir(parents=True, exist_ok=True)
     disclosed = read_csv('disclosed_capital.csv')
     decompositions = []
+    paths, effects = [], []
     reverse = []
     frontiers = []
     require(len(disclosed) == 4 and len({(r['entity'],r['year']) for r in disclosed}) == 4,
@@ -200,6 +256,9 @@ def run(output):
                 require(abs(100*float(row[amount])/components-float(row[ratio])) < .001, 'Capital ratio reconciliation failed')
         c0, c1 = float(a['cet1_rm_thousand']), float(b['cet1_rm_thousand'])
         r0, r1 = float(a['total_rwa_rm_thousand']), float(b['total_rwa_rm_thousand'])
+        orders, means = component_paths(a, b)
+        paths.extend(orders)
+        effects.extend(means)
         d = ratio_decomposition(c0,c1,r0,r1)
         require(abs(d['capital_contribution_pp'] + d['rwa_contribution_pp'] - d['total_change_pp']) < 1e-10,
                 'Ratio decomposition identity failed')
@@ -259,6 +318,9 @@ def run(output):
         dict(entity=d['entity'],**p,evidence_status=d['evidence_status'])
         for d in decompositions for p in d['sequential_paths']])
     write_figures(output, disclosed, reverse, risks)
+    write_csv(output/'component-paths.csv', paths)
+    write_csv(output/'component-effects.csv', effects)
+    component_plot(output, effects)
     print(json.dumps(summary, indent=2))
 
 

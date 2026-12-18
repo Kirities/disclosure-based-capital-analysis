@@ -10,6 +10,10 @@
 
 ![RWA 结构](results/figures/rwa-composition.svg)
 
+将 CET1 和三类风险加权资产按全部 24 种顺序逐一替换，集团市场风险加权资产下降平均贡献 **3.468 个百分点**，信用风险加权资产上升抵消 **2.665 个百分点**。操作风险一项解释了集团与银行单体增幅的主要差异。[分项结果](results/component-effects.csv)列出各项均值和范围。
+
+![CET1](results/figures/component-effects.svg)
+
 ## 研究发现
 
 | 分析 | 结果 | 证据状态 |
@@ -40,7 +44,7 @@ python scripts/analyze.py
 python -m unittest discover -s tests -v
 ```
 
-第一条命令重新生成 `results/summary.json`、四张 SVG 图和四份结果 CSV 表。若希望验证新运行且保留已提交结果：
+第一条命令重新生成 `results/summary.json`、五张 SVG 图和六份结果 CSV 表。若希望验证新运行且保留已提交结果：
 
 ```bash
 python scripts/analyze.py --output local/reproduction

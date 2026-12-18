@@ -10,6 +10,10 @@ The bank’s Pillar 3 disclosures explain the apparent paradox. Market and opera
 
 ![RWA composition](results/figures/rwa-composition.svg)
 
+Across all 24 orders of replacing CET1 and the three RWA components, lower market RWA adds **3.468 percentage points** to the consolidated ratio on average. Higher credit RWA offsets **2.665 points**. Operational RWA accounts for most of the difference between the group and bank improvements. [Component estimates](results/component-effects.csv) report means and ranges.
+
+![CET1](results/figures/component-effects.svg)
+
 ## Research findings
 
 | Analysis | Result | Evidence status |
@@ -40,7 +44,7 @@ python scripts/analyze.py
 python -m unittest discover -s tests -v
 ```
 
-The first command regenerates `results/summary.json` and four SVG figures and four result CSV tables. To preserve committed outputs while verifying a new run:
+The first command regenerates `results/summary.json` and five SVG figures and six result CSV tables. To preserve committed outputs while verifying a new run:
 
 ```bash
 python scripts/analyze.py --output local/reproduction

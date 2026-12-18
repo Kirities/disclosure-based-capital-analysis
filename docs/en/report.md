@@ -6,25 +6,25 @@ Capital-ratio decomposition and reverse stress testing of Affin Hwang Investment
 
 ## Abstract
 
-Affin Hwang Investment Bank Berhad (AHIBB) reported a consolidated common equity tier 1 (CET1) ratio of 37.573% at year-end 2025, up from 35.273% a year earlier. A decomposition of the two years’ Pillar 3 disclosures attributes about 95% of the increase to a decline in risk-weighted assets (RWA). Market and operational RWA fell by a combined RM394.3 million, more than offsetting a RM215.3 million increase in credit RWA. Credit risk consequently accounted for 64.5% of consolidated RWA in 2025, up from 53.7% in 2024. Using the 2025 balance sheet and an illustrative 20% CET1 threshold, a reverse stress test puts loss capacity at RM506.6 million with unchanged RWA and RM218.3 million with 50% RWA growth.
+Affin Hwang Investment Bank Berhad (AHIBB) reported a consolidated common equity tier 1 (CET1) ratio of 37.573% at year-end 2025, up from 35.273% a year earlier. A decomposition of the comparative balances in the 2025 Pillar 3 disclosure attributes about 95% of the increase to a decline in risk-weighted assets (RWA). Market and operational RWA fell by a combined RM394.3 million, more than offsetting a RM215.3 million increase in credit RWA. Credit risk consequently accounted for 64.5% of consolidated RWA in 2025, up from 53.7% in 2024. Across all 24 replacement orders, lower market RWA more than offsets the drag from higher credit RWA in both perimeters. Operational RWA contributes 1.491 percentage points to the group’s lead over the bank in ratio improvement, with the other inputs jointly offsetting about 0.062 points. Using the 2025 balance sheet and an illustrative 20% CET1 threshold, a reverse stress test puts loss capacity at RM506.6 million with unchanged RWA and RM218.3 million with 50% RWA growth.
 
 ## 1. Research problem and institutional context
 
 Investment banking combines balance-sheet exposures with activities whose revenue depends on transactions, market participation, and client execution. AHIBB's disclosed principal activities include investment banking, stockbroking, options and futures dealing, and related financial services [1]. Its analytical value as a case is the coexistence of a high reported capital ratio and a changing regulatory risk mix. The question is: **what does the improvement in capital adequacy establish, and what additional evidence is needed to support a risk-transformation strategy?**
 
-A coherent business model connects equity and debt issuance advisory, corporate transaction advice, securities execution, and market-risk intermediation. These functions can reinforce client relationships, but fee income remains exposed to market conditions, execution quality, and conduct controls. The source report's detailed product descriptions are useful hypotheses for institutional analysis; its precise market shares and divisional revenue weights lack an independently verified denominator and are not used as empirical inputs here.
+Issuance advisory, corporate transactions and securities execution expose fee income to market activity and execution quality. Reliable market shares and divisional revenue weights would require consistent industry and segment denominators. The analysis therefore starts from disclosed capital balances.
 
-The conceptual distinction is between regulatory capital adequacy, economic risk, and operating effectiveness. RWA reflect regulatory measurement and portfolio composition. A lower denominator can raise a ratio even if capital changes little. It does not establish lower event frequency, better credit underwriting, stronger technology controls, or improved profitability.
+A decline in RWA can lift the capital ratio even with little new capital. Distinguishing a shift in regulatory measurement from a change in underlying risk requires evidence on exposures, underwriting decisions and loss events.
 
 ## 2. Evidence design and entity boundaries
 
-The verified quantitative sample contains four entity-year observations: the AHIBB consolidated group and the AHIBB standalone bank, each in 2024 and 2025. The AHIBB group is not the broader AFFIN banking group. The disclosure explicitly distinguishes these columns [1, Table 2, PDF p.9]. This distinction is decisive because an entity comparison can otherwise be mistaken for a time-series change.
+Table 2 of the 2025 Pillar 3 disclosure [1, PDF p. 9] reports separate columns for the AHIBB consolidated group and the standalone bank in 2024 and 2025. These four observations support year-on-year comparisons within each perimeter. The wider AFFIN banking group falls outside both series.
 
 The following hierarchy governs the study:
 
-1. **Public observations:** manually transcribed capital and RWA data checked against the official disclosure and the financial-report images embedded in the supplied report.
+1. **Public observations** comprise capital and RWA amounts transcribed from Table 2 and cross-checked against the archived financial statement images.
 2. **Computed results:** reconciliations, ratio decomposition, changes in risk composition, and conditional loss capacities.
-3. **Illustrative inputs:** source-report risk score pairs and credit parameters, retained for sensitivity analysis with their unvalidated status visible.
+3. **Illustrative inputs** include risk grades and credit parameters used for sensitivity analysis pending internal calibration.
 4. **Proposals:** budget allocations and implementation actions, whose benefits and execution are not observed.
 
 The research is a descriptive financial analysis with deterministic sensitivity extensions. There is no panel, counterfactual treatment, return series, internal event log, or loan-level dataset. Statistical significance and causal identification are therefore outside the design. The [evidence audit](evidence-audit.md) records exclusions rather than silently converting uncertain numbers into facts.
@@ -61,7 +61,7 @@ Symmetric attribution is a convention for distributing the interaction between c
 | AHIBB consolidated group | 0.1045–0.1110 | 2.1895–2.1959 |
 | AHIBB standalone bank | 0.1366–0.1393 | 0.7322–0.7350 |
 
-These are attribution-choice ranges, not confidence intervals. RWA contraction remains the dominant arithmetic contributor under either path. The central interpretation therefore does not depend on selecting the symmetric interaction allocation. Exact path outputs are supplied in [decomposition-paths.csv](../../results/decomposition-paths.csv).
+RWA contraction dominates under both orders. The ranges measure how the choice of sequence allocates the interaction between capital and RWA. [Path estimates](../../results/decomposition-paths.csv) give the unrounded contributions.
 
 ### 3.2 Risk composition and the limits of aggregate de-risking
 
@@ -81,6 +81,34 @@ Inputs from [1, Table 2]; changes computed. Figure 1 visualizes the consolidated
 ![Figure 1. Stacked bars show lower consolidated total RWA but higher credit RWA in 2025 than 2024.](../../results/figures/rwa-composition.svg)
 
 The consolidated total declines by 5.84%, while credit RWA rises by 13.10%. At standalone level, total RWA falls by 1.96%, credit RWA rises by 13.18%, and operational RWA increases. Distinguishing changes in position size from changes in counterparty mix, collateral or risk measurement would require portfolio-level disclosures.
+
+### 3.3 Component attribution across reporting perimeters
+
+The two-factor split conceals offsetting changes within the denominator. Both perimeters record the same decline in market RWA and their credit RWA increases differ by less than RM1 million. Why, then, does the group ratio improve by approximately 1.43 percentage points more than the bank ratio?
+
+Let C denote CET1 and D, M and O denote credit, market and operational RWA in common currency units. Define the percentage ratio
+
+$$
+f(C,D,M,O)=100C/(D+M+O).
+$$
+
+Starting from 2024 amounts, replace one input at a time with its 2025 amount and assign the resulting change in the ratio to that input. Four inputs yield 24 orders. The increments telescope to the observed change on every path. The table gives each input’s mean increment with equal weight on all orders. The reciprocal denominator makes a given monetary change worth different numbers of percentage points at different intermediate balances. The figure shows the minimum and maximum increments to measure this ordering sensitivity.
+
+| Contribution, percentage points | Group | Bank | Group less bank |
+|---|---:|---:|---:|
+| CET1 amount | +0.108 | +0.138 | −0.030 |
+| Credit RWA | −2.665 | −2.786 | +0.120 |
+| Market RWA | +3.468 | +3.620 | −0.152 |
+| Operational RWA | +1.390 | −0.101 | +1.491 |
+| Total | +2.300 | +0.872 | +1.429 |
+
+![Means and ordering ranges for four CET1 ratio contributions by perimeter](../../results/figures/component-effects.svg)
+
+*Figure 1 supplement. Differences use unrounded estimates. Entries round independently. See [48 paths](../../results/component-paths.csv) and [eight component summaries](../../results/component-effects.csv).*
+
+Operational RWA fell RM112.649 million at group level and rose RM7.867 million at the bank. The resulting 1.491-point difference in contributions exceeds the observed gap in improvements. The other three components jointly offset about 0.062 points. The same market RWA decline generates a larger average percentage-point effect at the bank with its smaller opening denominator. The disclosures locate the divergence but cannot assign it to a particular subsidiary or control intervention.
+
+The smallest group market contribution (+3.098 points) exceeds even the largest absolute credit drag (3.033). The corresponding bank figures are 3.335 and 3.070. Market RWA relief therefore covers the credit increase under every ordering. Component extrema can occur on different paths and cannot be added into an interval for the observed total. Section 3.1 changes RWA as a single block, whereas the component approach allows capital to change at intermediate RWA balances. The two methods can allocate interactions slightly differently. The next section asks how much capacity remains if the denominator expands again.
 
 ## 4. Reverse stress and conditional capital capacity
 
@@ -124,7 +152,7 @@ For each supplied pair, the analysis enumerates every valid pair within one grad
 
 ![Figure 4. Local grade perturbations keep market risk High, while other risk categories can cross classification boundaries.](../../results/figures/risk-sensitivity.svg)
 
-The implication is procedural: the committee should inspect underlying evidence and control failures when a category changes under modest input perturbations. The ranking should not be used to allocate capital mechanically. Reputational risk is discussed qualitatively because Appendix B does not supply an explicit reconstructible input pair for it.
+A change in classification after a one-grade adjustment warrants review of the underlying control evidence before allocating resources. Reputational risk receives a qualitative assessment because Appendix B lacks a paired probability and impact score.
 
 ## 6. Credit exposure correction and parameter sensitivity
 
@@ -136,13 +164,13 @@ $$
 EL=\sum_j EAD_j\,PD_j\,LGD_j.
 $$
 
-Using gross exposures as an explicit EAD assumption produces RM9.025m; using net exposures instead produces RM8.017m. The latter is a sensitivity, not a validated collateral treatment. PD and LGD remain source assumptions. This is not a complete MFRS 9 ECL implementation: it omits staging, lifetime term structures, scenario weights, discounting, forward-looking calibration, recoveries, and off-balance-sheet conversion.
+Expected loss is RM9.025m using gross exposure as EAD and RM8.017m using net exposure. The RM1.008m difference measures sensitivity to exposure definition. Validating collateral offsets requires recovery evidence. A full MFRS 9 analysis would also require staging, lifetime term structures, scenario weights, discounting, forward-looking calibration and off-balance-sheet conversion.
 
 The extended grid scales PD by 0.5, 1.0, 1.5, and 2.0 and shifts LGD by −10, 0, and +10 percentage points, bounding both to [0,1]. Gross-basis results span RM3.416m–RM22.438m; all 12 combinations are exported in [credit-sensitivity.csv](../../results/credit-sensitivity.csv). This range reveals parameter dependence, not an empirical uncertainty interval. It cannot be combined with the verified capital analysis as if it were a measured loss forecast for AHIBB.
 
 ## 7. Transformation design and implementation discipline
 
-The source proposes RM26.5m across six workstreams: market RM3.5m; compliance RM5.5m; credit RM4.2m; technology RM8.5m; operational RM2.8m; liquidity RM2.0m. Technology accounts for 32.08%. These allocations are retained as a design input, not described as optimized, scientifically calibrated, approved, or spent. Software licensing and hires cannot all be assumed to qualify as accounting capital expenditure.
+The proposed RM26.5m budget allocates RM8.5m to technology (32.08%), RM5.5m to compliance, RM4.2m to credit, RM3.5m to market risk, RM2.8m to operational risk and RM2.0m to liquidity. Before approval, each workstream would need cost estimates and measurable targets. Accounting treatment of licensing and staffing costs requires separate review.
 
 The source's strategic themes—digital workflow improvement, reporting automation, credit controls, transition-finance origination, and cross-border advisory—become testable work packages:
 
@@ -154,13 +182,13 @@ The source's strategic themes—digital workflow improvement, reporting automati
 | Credit and market controls | Portfolio concentrations, PD/LGD validation, limit governance, breach history | Independent challenge, escalation tests, and monitoring of overrides and unintended consequences |
 | Transition finance and advisory | Client mandate evidence, project economics, eligibility and disclosure criteria | Transaction-level diligence and realized fee contribution after execution costs |
 
-The verified BNM action announced on 6 May 2024 concerns RM120,000 imposed on Affin Bank Berhad for reporting-related non-compliance [2]. It motivates careful legal-entity attribution and reliable reporting controls. It does not establish a 2025 AHIBB AML penalty table or substantiate source-report internal breach counts.
+On 6 May 2024 BNM announced a RM120,000 penalty for reporting non-compliance at Affin Bank Berhad [2]. The distinction between that legal entity and AHIBB illustrates why incident registers need an entity identifier alongside each event.
 
-Implementation should use relative phases because the source's calendar descriptions conflict. An initial phase establishes ownership and baselines; a pilot phase evaluates controls and benefits; subsequent rollout depends on independent review and recorded acceptance of residual risk. No claim is made that any phase has occurred. Specific time savings, revenue uplifts, market shares, and automated elimination of trading losses remain untested hypotheses.
+A phased pilot would establish responsibility and baseline metrics, test controls and benefits, then submit the results for independent review and formal acceptance of residual risk. The pilot should measure staff hours, execution losses and revenue changes before any wider rollout.
 
 ## 8. Limitations and conclusion
 
-The consolidated CET1 ratio rose by about 2.30 percentage points, compared with 0.872 points for the standalone bank. Capital planning therefore starts with identifying the entity that would bear a loss and tracing how changes in its credit exposures affect RWA.
+The consolidated CET1 ratio rose 2.300 percentage points against 0.872 at the bank. Operational RWA alone contributed 1.491 points to the difference, slightly exceeding the net gap. Lower market RWA covered the credit drag in every order, yet credit now accounts for 64.5% of group RWA. For capital planning, the next question is how much credit expansion the loss-bearing entity could absorb if market RWA also recovered.
 
 The two year-end disclosures report rounded amounts. The stress test holds management responses and balance-sheet feedback fixed. The risk scores and credit scenarios lack internal sample calibration, and operating benefits would need to be measured in a pilot.
 

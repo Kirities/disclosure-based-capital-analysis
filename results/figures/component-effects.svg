@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-labelledby="title description">
+<title id="title">Credit growth offset much of the market RWA effect</title><desc id="description">Change in CET1 ratio, 2024 to 2025   /   Percentage points   /   Mean and range over 24 orders</desc>
+<rect width="100%" height="100%" fill="#f7f9fc"/>
+<style>text{font-family:Arial,sans-serif;fill:#14283f} .title{font-size:26px;font-weight:bold} .sub{font-size:15px;fill:#526277} .label{font-size:16px} .small{font-size:14px}</style>
+<text x="45" y="48" class="title">Credit growth offset much of the market RWA effect</text>
+<text x="45" y="78" class="sub">Change in CET1 ratio, 2024 to 2025   /   Percentage points   /   Mean and range over 24 orders</text>
+<text x="45" y="125" class="label" font-weight="bold">AHIBB consolidated group</text>
+<path d="M236 139v164" stroke="#dbe2ea"/>
+<text x="236" y="324" text-anchor="middle" class="small">-3</text>
+<path d="M324 139v164" stroke="#dbe2ea"/>
+<text x="324" y="324" text-anchor="middle" class="small">-2</text>
+<path d="M412 139v164" stroke="#dbe2ea"/>
+<text x="412" y="324" text-anchor="middle" class="small">-1</text>
+<path d="M500 139v164" stroke="#75869a"/>
+<text x="500" y="324" text-anchor="middle" class="small">0</text>
+<path d="M588 139v164" stroke="#dbe2ea"/>
+<text x="588" y="324" text-anchor="middle" class="small">1</text>
+<path d="M676 139v164" stroke="#dbe2ea"/>
+<text x="676" y="324" text-anchor="middle" class="small">2</text>
+<path d="M764 139v164" stroke="#dbe2ea"/>
+<text x="764" y="324" text-anchor="middle" class="small">3</text>
+<path d="M852 139v164" stroke="#dbe2ea"/>
+<text x="852" y="324" text-anchor="middle" class="small">4</text>
+<text x="45" y="163" class="label">CET1</text>
+<path d="M508.5953836826001 158H510.5594972610489" stroke="#006c72" stroke-width="4"/>
+<circle cx="509.5045456023877" cy="158" r="7" fill="#006c72"/>
+<text x="850" y="163" class="label">+0.108    [+0.098, +0.120]</text>
+<text x="45" y="205" class="label">Credit RWA</text>
+<path d="M233.12676821731958 200H296.0668764601688" stroke="#a13e47" stroke-width="4"/>
+<circle cx="265.47136436560663" cy="200" r="7" fill="#a13e47"/>
+<text x="850" y="205" class="label">-2.665    [-3.033, -2.317]</text>
+<text x="45" y="247" class="label">Market RWA</text>
+<path d="M772.633736417569 242H841.2045521747611" stroke="#006c72" stroke-width="4"/>
+<circle cx="805.1762067048398" cy="242" r="7" fill="#006c72"/>
+<text x="850" y="247" class="label">+3.468    [+3.098, +3.877]</text>
+<text x="45" y="289" class="label">Operational RWA</text>
+<path d="M603.2343156193003 284H644.7810303755654" stroke="#006c72" stroke-width="4"/>
+<circle cx="622.2908604156582" cy="284" r="7" fill="#006c72"/>
+<text x="850" y="289" class="label">+1.390    [+1.173, +1.645]</text>
+<text x="45" y="370" class="label" font-weight="bold">AHIBB standalone bank</text>
+<path d="M236 384v164" stroke="#dbe2ea"/>
+<text x="236" y="569" text-anchor="middle" class="small">-3</text>
+<path d="M324 384v164" stroke="#dbe2ea"/>
+<text x="324" y="569" text-anchor="middle" class="small">-2</text>
+<path d="M412 384v164" stroke="#dbe2ea"/>
+<text x="412" y="569" text-anchor="middle" class="small">-1</text>
+<path d="M500 384v164" stroke="#75869a"/>
+<text x="500" y="569" text-anchor="middle" class="small">0</text>
+<path d="M588 384v164" stroke="#dbe2ea"/>
+<text x="588" y="569" text-anchor="middle" class="small">1</text>
+<path d="M676 384v164" stroke="#dbe2ea"/>
+<text x="676" y="569" text-anchor="middle" class="small">2</text>
+<path d="M764 384v164" stroke="#dbe2ea"/>
+<text x="764" y="569" text-anchor="middle" class="small">3</text>
+<path d="M852 384v164" stroke="#dbe2ea"/>
+<text x="852" y="569" text-anchor="middle" class="small">4</text>
+<text x="45" y="408" class="label">CET1</text>
+<path d="M511.16750209053737 403H513.2950391448222" stroke="#006c72" stroke-width="4"/>
+<circle cx="512.1695537782128" cy="403" r="7" fill="#006c72"/>
+<text x="850" y="408" class="label">+0.138    [+0.127, +0.151]</text>
+<text x="45" y="450" class="label">Credit RWA</text>
+<path d="M229.87253770132338 445H279.55904329522576" stroke="#a13e47" stroke-width="4"/>
+<circle cx="254.87580216400423" cy="445" r="7" fill="#a13e47"/>
+<text x="850" y="450" class="label">-2.786    [-3.070, -2.505]</text>
+<text x="45" y="492" class="label">Market RWA</text>
+<path d="M793.506452002196 487H843.8628402731001" stroke="#006c72" stroke-width="4"/>
+<circle cx="818.5592649735663" cy="487" r="7" fill="#006c72"/>
+<text x="850" y="492" class="label">+3.620    [+3.335, +3.908]</text>
+<text x="45" y="534" class="label">Operational RWA</text>
+<path d="M489.4064703375849 529H492.5126601737887" stroke="#a13e47" stroke-width="4"/>
+<circle cx="491.09128088648936" cy="529" r="7" fill="#a13e47"/>
+<text x="850" y="534" class="label">-0.101    [-0.120, -0.085]</text>
+<text x="45" y="615" class="sub">The range measures sensitivity to ordering. Each path sums to the observed change.</text></svg>

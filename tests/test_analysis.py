@@ -6,6 +6,38 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 from analyze import classify, ratio_decomposition, reverse_stress, capital_frontier, expected_loss
 
 
+from analyze import component_paths, read_csv
+
+
+class AttributionTests(unittest.TestCase):
+    def setUp(self):
+        self.a, self.b = sorted((r for r in read_csv("disclosed_capital.csv")
+                                 if "group" in r["entity"]), key=lambda r: r["year"])
+
+    def test_all_paths(self):
+        paths, effects = component_paths(self.a, self.b)
+        self.assertEqual(len({r["order"] for r in paths}), 24)
+        delta = 100 * (1083215/2882939 - 1080014/3061889)
+        for r in paths:
+            self.assertAlmostEqual(sum(x for k, x in r.items() if k.endswith("_pp")), delta)
+        self.assertAlmostEqual(sum(r["mean_pp"] for r in effects), delta)
+
+    def test_reversal(self):
+        forward = component_paths(self.a, self.b)[1]
+        reverse = component_paths(self.b, self.a)[1]
+        for a, b in zip(forward, reverse):
+            self.assertAlmostEqual(a["mean_pp"], -b["mean_pp"])
+            self.assertAlmostEqual(a["min_pp"], -b["max_pp"])
+
+    def test_single_change(self):
+        updated = dict(self.a, credit_rwa_rm_thousand="1858823")
+        _, rows = component_paths(self.a, updated)
+        for r in rows:
+            self.assertAlmostEqual(r["min_pp"], r["max_pp"])
+            if r["factor"] != "credit_rwa":
+                self.assertEqual(r["mean_pp"], 0)
+
+
 class FinancialIdentities(unittest.TestCase):
     def test_ratio_attribution_exhausts_change(self):
         result = ratio_decomposition(100, 110, 500, 550)

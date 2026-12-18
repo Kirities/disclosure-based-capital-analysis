@@ -2,6 +2,12 @@
 
 [中文](../zh-CN/validation.md)
 
+## Component attribution checks
+
+All 11 tests passed in normal and optimized modes on Python 3.14.7. New tests cover 24 distinct orders and path totals, reversal of signs and extrema when years switch, and zero effects for unchanged inputs under a single change. Two runs produced byte-identical copies of six CSVs, five SVGs and the summary JSON. The record below describes the earlier release.
+
+## Previous validation record
+
 Validation performed on 5 November 2026 using the bundled Python 3.12 runtime.
 
 | Check | Outcome |
