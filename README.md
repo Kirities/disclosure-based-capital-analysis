@@ -1,10 +1,12 @@
-# Disclosure-Based Capital Adequacy Analysis
+# A stronger capital ratio as credit risk-weighted assets rise
 
-[中文](README.zh-CN.md)
+*Capital decomposition and reverse stress testing at Affin Hwang Investment Bank*
 
-Affin Hwang Investment Bank Berhad (AHIBB) reported a consolidated common equity tier 1 (CET1) ratio of 37.573% at year-end 2025, up from 35.273% a year earlier. A decomposition of the two years’ Pillar 3 disclosures attributes about **95%** of the increase to a decline in risk-weighted assets (RWA).
+[中文](README.zh-CN.md) · [Full report](docs/en/report.md) · [Python analysis](scripts/analyze.py)
 
-Market and operational RWA fell by a combined RM394.3 million, more than offsetting a RM215.3 million increase in credit RWA. Credit risk consequently accounted for 64.5% of consolidated RWA in 2025, up from 53.7% in 2024.
+The consolidated common equity tier 1 (CET1) ratio at Affin Hwang Investment Bank Berhad (AHIBB) rose **230 basis points** in 2025, even as credit risk-weighted assets rose by **RM215.3 million**. The CET1 ratio climbed from 35.273% to 37.573%.
+
+The bank’s Pillar 3 disclosures explain the apparent paradox. Market and operational risk-weighted assets (RWA) fell by a combined RM394.3 million. The resulting decline in total RWA accounts for **about 95%** of the ratio improvement. At year-end 2025, credit risk represented 64.5% of RWA, up from 53.7% a year earlier.
 
 ![RWA composition](results/figures/rwa-composition.svg)
 
