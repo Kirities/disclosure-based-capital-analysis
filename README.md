@@ -1,8 +1,16 @@
-# A stronger capital ratio as credit risk-weighted assets rise
+# Disclosure-Based Capital Adequacy Analysis
 
-*Capital decomposition and reverse stress testing at Affin Hwang Investment Bank*
+*Capital ratio decomposition and reverse stress testing at Affin Hwang Investment Bank, 2024–2025*
 
 [中文](README.zh-CN.md) · [Full report](docs/en/report.md) · [Python analysis](scripts/analyze.py)
+
+A bank’s capital ratio can rise through retained capital, a change in risk exposures, or both. Using Pillar 3 disclosures, the study separates these channels for the consolidated group and the bank. Reverse stress tests then quantify how much loss each balance sheet could absorb as risk-weighted assets expand.
+
+![Contributions to the 2.30 percentage point increase in consolidated CET1](overview.svg)
+
+[Figure data](results/component-effects.csv) · [Figure code](tools/render_overview.py)
+
+## Capital structure and risk exposures
 
 The consolidated common equity tier 1 (CET1) ratio at Affin Hwang Investment Bank Berhad (AHIBB) rose **230 basis points** in 2025, even as credit risk-weighted assets rose by **RM215.3 million**. The CET1 ratio climbed from 35.273% to 37.573%.
 
@@ -57,3 +65,5 @@ Checks reconcile RWA components, compare calculated and published ratios, verify
 The risk matrix and credit calculations use illustrative inputs. The transformation proposal includes a RM26.5 million budget estimate. Its operating benefits remain unmeasured.
 
 The input record and source-document fingerprint are documented in [source provenance](docs/en/references.md#source-record). Public data are research-relevant derived tables; the original PDF and administrative attachments remain outside the repository.
+
+To refresh the overview chart after rebuilding the tables, run `python tools/render_overview.py`.

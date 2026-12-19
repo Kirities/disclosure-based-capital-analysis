@@ -1,8 +1,16 @@
-# 资本充足率上升，信用风险加权资产为何也在增加？
+# 基于监管披露的资本充足性分析
 
-*Affin Hwang 投资银行的资本比率分解与反向压力测试*
+*Affin Hwang 投资银行的资本比率分解与反向压力测试（2024—2025 年）*
 
 [English](README.md) · [研究报告](docs/zh-CN/report.md) · [分析代码](scripts/analyze.py)
+
+银行补充资本和调整风险敞口都可能推高资本充足率。研究依据第三支柱披露，分别按集团合并口径和银行单体口径分解资本与各类风险加权资产的贡献，再通过反向压力测试测算不同资产扩张情景下的损失承受能力。
+
+![合并普通股一级资本比率上升 2.30 个百分点的分项贡献](overview.svg)
+
+[导读图数据](results/component-effects.csv) · [绘图代码](tools/render_overview.py)
+
+## 资本结构与风险敞口
 
 2025 年，Affin Hwang Investment Bank Berhad（AHIBB）的信用风险加权资产增加 **2.153 亿令吉**，合并普通股一级资本（CET1）比率却从上年末的 35.273% 升至 37.573%，提高 **230 个基点**。
 
@@ -57,3 +65,5 @@ python scripts/analyze.py --output local/reproduction
 风险矩阵和信用损失测算采用示例参数。转型方案的建议预算为 2,650 万马币，实际效益尚待评估。
 
 输入记录和原文件指纹见[来源追踪](docs/zh-CN/references.md#原始材料记录)。公开数据为研究所需的衍生表，原始 PDF 与行政附件保留在仓库之外。
+
+重建结果表后，运行 `python tools/render_overview.py` 更新导读图。

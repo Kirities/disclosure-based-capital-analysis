@@ -1,8 +1,10 @@
 # Disclosure-Based Capital Adequacy Analysis
 
+*Capital ratio decomposition and reverse stress testing at Affin Hwang Investment Bank, 2024–2025*
+
 [中文](../zh-CN/report.md) · [Project overview](../../README.md)
 
-Capital-ratio decomposition and reverse stress testing of Affin Hwang Investment Bank (2024–2025).
+**Keywords**  CET1 · Risk-weighted assets · Reverse stress testing
 
 ## Abstract
 
@@ -141,6 +143,10 @@ At the 30% analytical reference, the consolidated zero-loss boundary is 1.2524 t
 ![Figure 3. Accounting frontiers at 20% and 30% references fall as RWA expands; the 30% frontier crosses zero near 1.252 times RWA.](../../results/figures/capital-frontier.svg)
 
 The figure retains signed values: below-zero capacity is a reference-ratio shortfall, not zero loss capacity. It shows the consolidated group because the 2025 standalone frontier is nearly coincident; both entities are retained in [capital-frontier.csv](../../results/capital-frontier.csv). The 18 loss-capacity scenarios are available in [reverse-stress.csv](../../results/reverse-stress.csv). Lines evaluate the stated accounting identity; they do not interpolate unobserved historical data or constitute forecast paths.
+
+### 4.2 Capital capacity under balance sheet expansion
+
+At an illustrative 20% CET1 floor, every RM100 million of additional risk-weighted assets requires RM20 million in capital. A 25% increase in group RWA therefore reduces the loss capacity from RM506.63 million to RM362.48 million. Another increase of the same absolute size brings it to RM218.33 million. This linear relationship gives a capital planning team a way to compare proposed growth with the buffer it would consume before any losses occur. [Underlying estimates](../../results/reverse-stress.csv)
 
 ## 5. Risk prioritization under uncertain ordinal inputs
 
