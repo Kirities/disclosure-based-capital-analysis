@@ -92,7 +92,7 @@ $$
 f(C,D,M,O)=100C/(D+M+O).
 $$
 
-Starting from 2024 amounts, replace one input at a time with its 2025 amount and assign the resulting change in the ratio to that input. Four inputs yield 24 orders. The increments telescope to the observed change on every path. The table gives each input’s mean increment with equal weight on all orders. The reciprocal denominator makes a given monetary change worth different numbers of percentage points at different intermediate balances. The figure shows the minimum and maximum increments to measure this ordering sensitivity.
+Starting from 2024 amounts, replace one input at a time with its 2025 amount and assign the resulting change in the ratio to that input. Four inputs yield 24 orders. The increments telescope to the observed change on every path. The table gives each input’s mean increment with equal weight on all orders. The reciprocal denominator makes a given monetary change worth different numbers of percentage points at different intermediate balances. The figure shows the minimum and maximum increments to measure this ordering sensitivity. This average gives the Shapley value [4] for a game whose coalition value is the change in CET1 ratio after updating just the inputs in that coalition.
 
 | Contribution, percentage points | Group | Bank | Group less bank |
 |---|---:|---:|---:|
