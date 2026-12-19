@@ -36,6 +36,28 @@ Across all 24 orders of replacing CET1 and the three RWA components, lower marke
 
 RWA accounts for most of the increase under either order of decomposition. At a 20% reference ratio, each additional RM100 million of RWA reduces loss capacity by RM20 million. See [the report](docs/en/report.md#41-the-joint-lossrwa-frontier) for the equation, signed shortfalls and assumptions.
 
+## Convergence of group and bank capital ratios
+
+At the start of the comparison, the consolidated group carried RM125.391 million more RWA than the standalone bank. Of that difference RM122.568 million came from operational risk. By December 2025 the difference in total RWA had narrowed to just RM3.881 million. At the bank's closing capital ratio, a denominator that much larger would require about RM1.458 million of extra CET1 to keep the ratios equal. The actual difference in CET1 was RM1.469 million. The two ratios consequently coincide at the three decimal places shown in the disclosure.
+
+The [balance sheet comparison](data/disclosed_capital.csv) gives the same result from another angle. Capital increased by RM3.201 million for the group and RM4.011 million for the bank. The group achieved a larger improvement in its ratio despite adding less common equity. The difference reflects the sharper reduction in consolidated RWA, particularly the movement in operational risk. Allocating the net difference to a specific subsidiary would require details of consolidation adjustments.
+
+Credit now accounts for nearly two thirds of consolidated RWA. This changes the consequences of a shock confined to credit. A 10% increase in that component would have added about 5.37% to total RWA at the earlier mix. The same proportional increase adds 6.45% at the closing mix. Both comparisons hold the market and operational amounts fixed. They measure sensitivity to the size of the credit component without assuming anything about the distribution of borrowers within it.
+
+## Capital headroom under a rebound in market risk-weighted assets
+
+Restoring market RWA to the 2024 balance while leaving the other closing amounts intact takes the consolidated ratio down to **34.23%**. That is already below its 2024 level. Only about two thirds of the market decline needs to reverse to bring the ratio back to the opening level. The [full analysis](docs/en/report.md) uses the original monetary amounts to find this point and examines what happens if credit expansion continues.
+
+Consider a further increase of RM215.312 million in credit RWA after the full market reversal. This repeats the previous year's absolute credit increase. The consolidated ratio would stand at 32.05% before any loss. At a hypothetical 30% reference, RM69.26 million of immediate loss would exhaust the remaining capacity. At 20% the same balance sheet could absorb RM407.24 million before reaching the reference. These choices express different capital objectives under the same shock.
+
+A second experiment restores both market and operational RWA to their earlier balances, with credit fixed at its closing value. A RM100 million loss then leaves about RM54,700 above the 30% reference. Raising that reference by just one basis point consumes more than RM327,000. The signed amount remaining conveys information about proximity to the boundary that disappears if the outcome is reduced to a pass or fail.
+
+## From exposure amounts to expected losses
+
+The [illustrative credit schedule](data/scenario_credit.csv) permits a separate examination of how default and recovery assumptions interact. Corporate clients account for about 42% of gross exposure and 59% of baseline modeled loss. Retail clients carry the highest assumed probability of default. Per additional RM1 million of exposure, the model assigns RM12,800 in expected loss to retail and RM12,600 to corporates. The ranking for pricing new volume therefore differs from the ranking for reviewing losses on the existing book.
+
+A ten percentage point increase in loss severity adds RM2.194 million to modeled loss at baseline probabilities. If probabilities have already doubled, the same deterioration in recoveries adds RM4.388 million. The [scenario grid](results/credit-sensitivity.csv) captures both changes together. The assumptions describe an illustrative portfolio. Linking losses to the disclosed capital balances would require matching exposures to the reporting entity and accounting for existing allowances and changes in regulatory weights.
+
 ## Read the study
 
 - [Research report and methods](docs/en/report.md): business model, entity comparison, capital decomposition and path robustness, reverse stress and capital frontiers, ordinal risk sensitivity, and implementation design.
